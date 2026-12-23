@@ -1,0 +1,12 @@
+name = "zestseva-api"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zestseva"
+database_id = "REPLACE_WITH_ID"
+
+[vars]
+APP_ORIGINS = "https://zestaro.foo.ng,http://localhost:8790,https://appassets.androidplatform.net"

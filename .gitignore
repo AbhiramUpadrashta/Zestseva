@@ -1,0 +1,8 @@
+.DS_Store
+android/.gradle/
+android/app/build/
+android/build/
+*.jks
+api/.wrangler/
+api/.dev.vars
+node_modules/

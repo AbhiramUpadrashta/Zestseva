@@ -1,0 +1,20 @@
+name: Publish website
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Cache-bust scripts (every deploy loads fresh files)
+        run: sed -i -E "s/(src=\"[a-z0-9]+\.js)\"/\1?v=${GITHUB_SHA::8}\"/g" docs/app/index.html && grep -o 'src="[^"]*"' docs/app/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: docs }
+      - uses: actions/deploy-pages@v4
