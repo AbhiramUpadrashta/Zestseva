@@ -6,7 +6,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "zestseva"
-database_id = "REPLACE_WITH_ID"
+database_id = "c7dbb18c-caed-4a17-a713-63b2b2b3ba1d"
 
 [vars]
 APP_ORIGINS = "https://zestaro.foo.ng,http://localhost:8790,https://appassets.androidplatform.net"
